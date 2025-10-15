@@ -8,22 +8,15 @@ services:
     container_name: ${CONTAINER_IRIS}
     hostname: ${CONTAINER_IRIS}
     volumes:
-    - type: bind
-      source: ./IRIS
-      target: /IRIS
-    - "/etc/timezone:/etc/timezone:ro"
-    - "/etc/localtime:/etc/localtime:ro"
-    - type: bind
-      source: ./volumes
-      target: /volumes
+    - iris-data:${ISC_DATA_DIRECTORY}
+    - ./IRIS:/IRIS
     command: --key /IRIS/key/iris.key -a /IRIS/configure_default_password.sh
-    # command: --key /IRIS/key/iris.key -a /IRIS/configure_change_password.sh
     ports:
       - 11004:1972
     environment:
-      - ISC_DATA_DIRECTORY=/volumes/${EXTENDED_MAINTENANCE}
+      # - ISC_DATA_DIRECTORY=${ISC_DATA_DIRECTORY}
       - ISC_CPF_MERGE_FILE=/IRIS/merge.cpf
-      # - TZ=Europe/Paris
+      - TZ=Europe/Paris
 
   webgateway:
     image: ${WEBGATEWAY}
@@ -39,3 +32,6 @@ services:
     - type: bind
       source: ./webgateway
       target: /webgateway
+
+volumes:
+     iris-data: 
