@@ -20,3 +20,10 @@ Avant de démarrer, copiez votre fichier de licence **`iris.key`** dans les rép
 ```bash
 ./IRIS/2022/key/iris.key
 ./IRIS/key/iris.key
+```
+
+## 🚀 Démarrage du conteneur
+
+```bash
+./start.sh
+```
